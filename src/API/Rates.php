@@ -10,7 +10,7 @@ use Booni3\DhlExpressRest\DTO\ShipmentCreator;
 
 class Rates extends Client
 {
-    public function retrieve(ShipmentCreator $creator): RatesResponse
+    public function retrieve(ShipmentCreator $creator, bool $nextBusinessDay = false): RatesResponse
     {
         return RatesResponse::fromArray(
             $this->post('rates', [
@@ -29,7 +29,7 @@ class Rates extends Client
                     ] + $creator->ratesDeclaredValue()
                 ],
                 "packages" => $creator->packageWeightAndDimensionsOnly()
-            ])
+            ] + ($nextBusinessDay ? ['nextBusinessDay' => true] : []))
         );
     }
 }
