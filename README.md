@@ -143,6 +143,8 @@ represented by adding no freight charge.
 
 ## Rates
 
+Pass `true` as the second argument to `retrieve($shipment, true)` to request services on the next available business day. The default request is unchanged. Inspect each raw product's `pickupCapabilities` before treating it as available on the requested shipping date.
+
 ```php
 $rates = $dhl->rates()->retrieve($shipment);
 

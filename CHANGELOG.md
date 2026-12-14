@@ -2,6 +2,10 @@
 
 All notable changes to `dhl-express-rest` will be documented in this file.
 
+## 0.8.2 - 2026-12-14
+
+- Add an optional next-business-day rates request without changing existing callers.
+
 ## 0.8.1 - 2026-09-30
 
 ### Added
